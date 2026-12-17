@@ -13,21 +13,24 @@ export enum S3Folder {
     Mpox2024 ='Mpox 2024'
 }
 
-export const S3FileDates = {
-    'GHL2024_avianinfluenza.csv': '2025-02-21',
-    'GHL2019_covid19.tar': '2023-10-03',
-    'GHL2022_ebola.csv': '2022-11-27',
-    'GHL2026_hantavirus.csv': '2026-09-15',
-    'GHL2023_marburg.csv': '2023-04-16',
-    'GHL2022_mpox.csv': '2022-09-22',
-    'GHL2024_mpox.csv': '2024-12-16'
+// Hardcoded time span covered by each dataset, in "Month year - Month year" format.
+export const S3FileTimespans: Record<string, string> = {
+    // TODO: fill in the real time spans, e.g. 'July 2023 - June 2024'
+    'GHL2024_avianinfluenza.csv': 'February 2024 - July 2025',
+    'GHL2019_covid19.tar': 'January 2020 - December 2023',
+    'GHL2022_ebola.csv': 'August 2022 - November 2022',
+    'GHL2026_ebolabvd.csv': 'May 2026 - November 2026',
+    'GHL2026_hantavirus.csv': 'April 2026 - July 2026',
+    'GHL2023_marburg.csv': 'January 2023 - April 2023',
+    'GHL2022_mpox.csv': 'April 2022 - September 2022',
+    'GHL2024_mpox.csv': 'January 2024 - December 2024',
 }
 
 export type S3File = {
     filename: string;
     name: string;
     size: string;
-    lastUpdated: string;
+    timespan: string;
 }
 
 interface DataDownloadsState {

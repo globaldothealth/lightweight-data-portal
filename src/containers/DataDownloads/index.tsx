@@ -43,7 +43,7 @@ export default function DataDownloads() {
                 <DataAcknowledgementsAccordion initialOpen={false}></DataAcknowledgementsAccordion>
             </Grid>
             <Grid size={12}>
-                <Paper>
+                <Paper sx={{'& .MuiTableCell-root': {px: 1}}}>
                     <MaterialTable
                         options={{
                             search: true,
@@ -58,11 +58,14 @@ export default function DataDownloads() {
                                 filtering: false,
                             },
                             {
-                                title: 'Last Updated',
-                                field: 'lastUpdated',
+                                title: 'Timespan',
+                                field: 'timespan',
                                 align: 'right',
                                 filtering: false,
                                 headerStyle: {
+                                    whiteSpace: 'nowrap',
+                                },
+                                cellStyle: {
                                     whiteSpace: 'nowrap',
                                 },
                             },
@@ -71,6 +74,13 @@ export default function DataDownloads() {
                                 field: 'size',
                                 align: 'right',
                                 filtering: false,
+                                width: '1%',
+                                headerStyle: {
+                                    whiteSpace: 'nowrap',
+                                },
+                                cellStyle: {
+                                    whiteSpace: 'nowrap',
+                                },
                             },
                             {
                                 title: '',
