@@ -36,15 +36,21 @@ const client = generateClient<Schema>({
     authMode: "iam",
 });
 export const handler: PostAuthenticationTriggerHandler = async (event) => {
-    await client.graphql({
-        query: createSignInEvent,
-        variables: {
-            input: {
-                userId: event.request.userAttributes.sub,
-                email: event.request.userAttributes.email,
-                timestamp: new Date().toISOString(),
+    // A thrown error here makes Cognito reject the sign-in, so a failed
+    // audit-log write must not block the login.
+    try {
+        await client.graphql({
+            query: createSignInEvent,
+            variables: {
+                input: {
+                    userId: event.request.userAttributes.sub,
+                    email: event.request.userAttributes.email,
+                    timestamp: new Date().toISOString(),
+                },
             },
-        },
-    });
+        });
+    } catch (error) {
+        console.error("Error in post-authentication trigger:", error);
+    }
     return event;
 };
