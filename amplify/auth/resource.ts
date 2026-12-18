@@ -25,12 +25,25 @@ export const auth = defineAuth({
                 'https://ad77271eca38abe45ab6.auth.eu-central-1.amazoncognito.com',
                 'https://f75ab5ba7777e2ccc233.auth.eu-central-1.amazoncognito.com',
                 'http://localhost:5173',
+                // Amplify picks the redirect URL by matching the current hostname with
+                // `includes()`, taking the first match. Every host that serves the app must be
+                // listed, and the bare domains must come before their `www.` variants, or
+                // users on data.global.health get sent to www.data.global.health, where the
+                // PKCE/state values saved in localStorage are missing, and the sign-in fails.
+                'https://data.global.health',
                 'https://www.data.global.health',
+                'https://dev.data.global.health',
                 'https://www.dev.data.global.health',
                 'https://auth.global.health'
             ],
-            logoutUrls: ['http://localhost:5173', 'https://data.global.health',
-                'https://dev.data.global.health'],
+            // Same matching and ordering rules as callbackUrls.
+            logoutUrls: [
+                'http://localhost:5173',
+                'https://data.global.health',
+                'https://www.data.global.health',
+                'https://dev.data.global.health',
+                'https://www.dev.data.global.health',
+            ],
         },
     },
     triggers: {

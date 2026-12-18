@@ -188,9 +188,11 @@ describe('UploadData Container', () => {
         await user.click(screen.getByRole('button', { name: /Upload Data/i }));
         expect(await screen.findByText('File successfully uploaded to S3!')).toBeInTheDocument();
 
-        // Mock a delayed upload for the second submission to catch the cleared state
-        vi.mocked(uploadData).mockResolvedValueOnce({
-            result: new Promise(resolve => setTimeout(resolve, 100))
+        // Keep the second upload pending until the assertion has run, so the
+        // result doesn't depend on how fast the machine is
+        let finishUpload!: () => void;
+        vi.mocked(uploadData).mockReturnValueOnce({
+            result: new Promise<void>(resolve => { finishUpload = resolve; })
         } as never);
 
         // Re-submit the same file
@@ -198,6 +200,9 @@ describe('UploadData Container', () => {
 
         // Success alert should be cleared immediately when re-submitting
         expect(screen.queryByText('File successfully uploaded to S3!')).not.toBeInTheDocument();
+
+        finishUpload();
+        expect(await screen.findByText('File successfully uploaded to S3!')).toBeInTheDocument();
     });
 
     it('clears the success alert when a different file is selected', async () => {
